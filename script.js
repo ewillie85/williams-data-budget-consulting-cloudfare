@@ -88,3 +88,36 @@ if (dashboard) {
 
   updateDashboard();
 }
+
+
+// Insights article carousel
+const insightTrack = document.getElementById("insight-track");
+const previousArticle = document.getElementById("insight-prev");
+const nextArticle = document.getElementById("insight-next");
+
+if (insightTrack && previousArticle && nextArticle) {
+  function moveCarousel(direction) {
+    const card = insightTrack.querySelector(".insight-card");
+
+    if (!card) return;
+
+    const gap = parseFloat(
+      getComputedStyle(insightTrack).columnGap
+    ) || 0;
+
+    const distance = card.getBoundingClientRect().width + gap;
+
+    insightTrack.scrollBy({
+      left: direction * distance,
+      behavior: "smooth"
+    });
+  }
+
+  previousArticle.addEventListener("click", function () {
+    moveCarousel(-1);
+  });
+
+  nextArticle.addEventListener("click", function () {
+    moveCarousel(1);
+  });
+}
