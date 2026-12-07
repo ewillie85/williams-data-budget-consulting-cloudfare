@@ -1322,3 +1322,142 @@ h1 span, h2 span {
   }
 }
 
+
+/* Insights Article Carousel */
+
+.insight-carousel {
+  position: relative;
+  width: 100%;
+}
+
+.insight-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.insight-carousel-controls > span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.insight-carousel-controls > div {
+  display: flex;
+  gap: 9px;
+}
+
+.insight-arrow {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border: 1px solid #CAD2C6;
+  border-radius: 50%;
+  background: #FFFEFA;
+  color: var(--forest);
+  font-size: 19px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease,
+              transform .2s ease;
+}
+
+.insight-arrow:hover {
+  background: var(--forest);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.insight-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2px 1px 12px;
+}
+
+.insight-track::-webkit-scrollbar {
+  display: none;
+}
+
+.insight-track .insight-card {
+  flex: 0 0 calc((100% - 36px) / 3);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 270px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #FFFEFA;
+  scroll-snap-align: start;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.insight-track .insight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(36, 72, 63, .06);
+}
+
+.insight-track .insight-card > span {
+  margin-bottom: 22px;
+  color: #527663;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.insight-track .insight-card h3 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.insight-track .insight-card p {
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.insight-track .insight-card a {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  color: var(--forest);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.insight-track .insight-card a:hover {
+  color: #789477;
+}
+
+/* Tablet: two cards visible */
+
+@media (max-width: 950px) {
+  .insight-track .insight-card {
+    flex-basis: calc((100% - 18px) / 2);
+  }
+}
+
+/* Mobile: one card visible */
+
+@media (max-width: 700px) {
+  .insight-track .insight-card {
+    flex-basis: 100%;
+    min-height: 245px;
+  }
+
+  .insight-carousel-controls {
+    margin-bottom: 16px;
+  }
+}
